@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Alagard";
+  src: url("/fonts/alagard.ttf") format("truetype");
+  font-display: swap;
+}
+
 @theme {
   --color-night: #0b0b0d;
   --color-crypt: #141418;
@@ -7,8 +13,8 @@
   --color-bone: #ece6da;
   --color-fog: #9a958c;
 
-  --font-sans: "Inter Variable", system-ui, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: "Courier New", Courier, monospace;
+  --font-display: "Alagard", Georgia, "Times New Roman", serif;
 }
 
 :root {
@@ -18,6 +24,17 @@
   --accent-oxblood: #8e2a2a;
   --accent-raven: #6b5a8e;
   --accent-fog: #9a958c;
+  --accent-cinder: #8f3a1c;
+  --accent-moss: #56684a;
+  --accent-verdigris: #3f7a72;
+  --accent-amber: #c9a227;
+  --accent-plum: #7a3b5e;
+  --accent-indigo: #3d4a8a;
+  --accent-crimson: #c23b4b;
+  --accent-sage: #7c8b6f;
+  --accent-copper: #a9632c;
+  --accent-rose: #b56576;
+  --accent-sky: #5fa8d3;
 }
 
 @layer base {
