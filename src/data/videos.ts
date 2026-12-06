@@ -1,0 +1,25 @@
+export type Video = { id: string; title: string };
+
+export const videos: Video[] = [
+  { id: "Od3GCDonmQs", title: "Nepeta" },
+  { id: "KbTLMKsKgOY", title: "Jack Mourns" },
+  { id: "Ihb15TvB4VA", title: "Abandon & Let Burn All Those Conduits" },
+  { id: "tY3r8ZeZLFw", title: "Hand of Fall - Welcome to Pumpkin Vale (Full Album)" },
+  { id: "xYjGb9THfZw", title: "Jack's Massive Headache" },
+  { id: "pDyux1NArWo", title: "Carve" },
+  { id: "cx-eKTsplig", title: "LDB MMXXVI" },
+  { id: "KwNW60s5_CI", title: "hælll" },
+  { id: "KqkJe75Hufg", title: "Myth of Black Raven Ruins" },
+  { id: "6SRE4Z68ZoM", title: "Hand of Fall - Tainted Legacy (REDUX)" },
+  { id: "Hauej7AiQvQ", title: "Adhoc" },
+  { id: "bjcPtxInMQ4", title: "Hand of Fall - Dreams of Winter (Complete - parts I, II, & III)" },
+  { id: "G4_i-x4_QZE", title: "Hand of Fall - Dreams of Winter, pt. III" },
+  { id: "zbW6eNHUNLI", title: "Hand of Fall - Dreams of Winter, pt. II" },
+  { id: "tEvqpa-3vwM", title: "Hand of Fall - Dreams of Winter, pt. I [rerecorded]" },
+  { id: "1WKqiHi-A3M", title: "Hand of Fall - Domum (Playthrough)" },
+  { id: "hPQa0VB9OLs", title: "Sepulchral Interview" },
+  { id: "CL7UWiiBBn0", title: "Sepulchral" },
+  { id: "3-eN4PNrvVg", title: "Hand of Fall - No One Nowhere (Full EP)" },
+  { id: "RbI3H55gY8w", title: "Hand of Fall - Safe Up There? (Full EP)" },
+  { id: "jILahZtKLTs", title: "Hand of Fall - Tainted Legacy (Full Album)" },
+];

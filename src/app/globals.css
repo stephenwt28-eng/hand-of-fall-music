@@ -7,9 +7,9 @@
 }
 
 @theme {
-  --color-night: #0b0b0d;
-  --color-crypt: #141418;
-  --color-ash: #2a2a30;
+  --color-night: #0a0a0c;
+  --color-crypt: #121014;
+  --color-ash: #2a2730;
   --color-bone: #ece6da;
   --color-fog: #9a958c;
 
@@ -18,27 +18,74 @@
 }
 
 :root {
-  --accent-frost: #8fb8d8;
-  --accent-ember: #d9772b;
-  --accent-stone: #8a8c8e;
-  --accent-oxblood: #8e2a2a;
-  --accent-raven: #6b5a8e;
-  --accent-fog: #9a958c;
-  --accent-cinder: #8f3a1c;
-  --accent-moss: #56684a;
-  --accent-verdigris: #3f7a72;
-  --accent-amber: #c9a227;
-  --accent-plum: #7a3b5e;
-  --accent-indigo: #3d4a8a;
-  --accent-crimson: #c23b4b;
-  --accent-sage: #7c8b6f;
-  --accent-copper: #a9632c;
-  --accent-rose: #b56576;
-  --accent-sky: #5fa8d3;
+  --blood: #7a1414;
+  --blood-bright: #b0241f;
 }
 
 @layer base {
+  html {
+    @apply bg-night;
+  }
+
   body {
     @apply bg-night font-sans text-bone antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(122, 20, 20, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(63, 122, 114, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--blood);
+    color: var(--color-bone);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  /* Fixed film-grain + vignette overlay, sits above all content */
+  .atmosphere {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+  }
+
+  .atmosphere::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    mix-blend-mode: overlay;
+  }
+
+  .atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(122, 20, 20, 0.45), 0 0 4px rgba(236, 230, 218, 0.15);
+  }
+
+  .divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--color-ash) 50%, transparent);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }

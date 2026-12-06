@@ -25,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <div className="atmosphere" aria-hidden="true" />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

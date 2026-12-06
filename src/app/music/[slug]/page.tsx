@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { accentColor, getRelease, releases, typeLabel } from "@/data/releases";
+import BrandIcon from "@/components/BrandIcon";
+import { getRelease, releases, typeLabel } from "@/data/releases";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,90 +22,182 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function PlayIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M4 2.5v11l10-5.5z" />
+    </svg>
+  );
+}
+
 export default async function ReleasePage({ params }: Props) {
   const { slug } = await params;
   const release = getRelease(slug);
   if (!release) notFound();
 
+  const trackCount = release.tracks?.length ?? 0;
+
+  const mainTracks =
+    release.tracks?.length ? release.tracks : release.type === "single" ? [release] : [];
+
+  const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(
+    `Hand of Fall ${release.title}`,
+  )}`;
+  const displayLinks = [{ label: "Spotify", url: spotifyUrl }, ...(release.links ?? [])];
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
-      <Link href="/music" className="text-sm text-fog hover:text-bone">
+    <div className="mx-auto max-w-3xl px-4 pb-24 pt-20 sm:px-6 sm:pt-28">
+      <Link
+        href="/music"
+        className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-fog transition hover:text-bone"
+      >
         &larr; All music
       </Link>
 
-      <div className="mt-8 h-1 w-16" style={{ backgroundColor: accentColor[release.accent] }} />
-
-      {release.cover ? (
-        <div className="relative mt-6 aspect-square w-48 overflow-hidden rounded">
-          <Image
-            src={release.cover}
-            alt={`${release.title} cover art`}
-            fill
-            className="object-cover"
-          />
+      <div className="mt-8 flex flex-col gap-10 sm:flex-row sm:items-center">
+        <div className="w-full shrink-0 sm:w-auto">
+          {release.cover ? (
+            <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded shadow-[0_0_60px_-14px_var(--blood-bright)] sm:mx-0 sm:w-72 sm:max-w-none md:w-80 lg:w-96">
+              <Image
+                src={release.cover}
+                alt={`${release.title} cover art`}
+                fill
+                sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, (min-width: 640px) 288px, 384px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          ) : (
+            <div className="mx-auto flex aspect-square w-full max-w-sm items-center justify-center rounded border border-dashed border-ash bg-crypt text-center text-xs text-fog sm:mx-0 sm:w-72 sm:max-w-none md:w-80 lg:w-96">
+              Cover art
+              <br />
+              coming soon
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="mt-6 flex aspect-square w-48 items-center justify-center rounded border border-dashed border-ash text-center text-xs text-fog">
-          Cover art coming soon
+
+        <div className="flex flex-col justify-center">
+          <p className="text-xs uppercase tracking-widest text-[var(--blood-bright)]">
+            {typeLabel[release.type]}
+          </p>
+          <h1 className="mt-3 font-display text-4xl sm:text-5xl">{release.title}</h1>
+          <p className="mt-3 text-sm text-fog">
+            {release.releaseDate ?? release.year ?? "Year coming soon"}
+            {release.duration ? <> &middot; {release.duration}</> : null}
+          </p>
         </div>
-      )}
+      </div>
 
-      <h1 className="mt-6 font-display text-4xl sm:text-5xl">{release.title}</h1>
-      <p className="mt-2 text-fog">
-        {typeLabel[release.type]} &middot; {release.releaseDate ?? release.year ?? "Year coming soon"}
-        {release.duration ? <> &middot; {release.duration}</> : null}
-      </p>
-
-      <section className="mt-10">
-        <h2 className="text-sm uppercase tracking-widest text-fog">Tracklist</h2>
-        {release.tracks?.length ? (
-          <ol className="mt-3 list-decimal space-y-1 pl-5">
-            {release.tracks.map((track) => (
-              <li key={track.title} className="flex justify-between gap-4">
-                <span>{track.title}</span>
-                {track.duration ? <span className="text-fog">{track.duration}</span> : null}
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p className="mt-3 text-fog">Tracklist coming soon.</p>
-        )}
-        {release.bonusTracks?.length ? (
-          <>
-            <h3 className="mt-6 text-xs uppercase tracking-widest text-fog">Bonus tracks</h3>
-            <ol
-              className="mt-3 list-decimal space-y-1 pl-5"
-              start={(release.tracks?.length ?? 0) + 1}
-            >
-              {release.bonusTracks.map((track) => (
-                <li key={track.title} className="flex justify-between gap-4">
-                  <span>{track.title}</span>
-                  {track.duration ? <span className="text-fog">{track.duration}</span> : null}
+      {mainTracks.length ? (
+        <section className="mt-16">
+          <h2 className="text-xs uppercase tracking-widest text-fog">Tracklist</h2>
+          <div className="divider mt-3" />
+          <ol className="mt-2">
+            {mainTracks.map((track, i) => {
+              const row = (
+                <>
+                  <span className="flex items-center gap-4">
+                    {release.listenUrl ? (
+                      <PlayIcon
+                        className="h-3.5 w-3.5 shrink-0 text-fog transition-colors group-hover:text-[var(--blood-bright)]"
+                      />
+                    ) : null}
+                    <span className="w-5 text-right text-xs tabular-nums text-[var(--blood-bright)]">
+                      {i + 1}
+                    </span>
+                    <span>{track.title}</span>
+                  </span>
+                  {track.duration ? (
+                    <span className="shrink-0 text-xs tabular-nums text-fog">{track.duration}</span>
+                  ) : null}
+                </>
+              );
+              const rowClass =
+                "group flex items-center justify-between gap-4 border-b border-ash/60 px-1 py-3 transition-colors hover:bg-crypt/60";
+              return (
+                <li key={track.title}>
+                  {release.listenUrl ? (
+                    <a href={release.listenUrl} target="_blank" rel="noreferrer" className={rowClass}>
+                      {row}
+                    </a>
+                  ) : (
+                    <div className={rowClass}>{row}</div>
+                  )}
                 </li>
-              ))}
-            </ol>
-          </>
-        ) : null}
-      </section>
+              );
+            })}
+          </ol>
+          {release.bonusTracks?.length ? (
+            <>
+              <h3 className="mt-8 text-xs uppercase tracking-widest text-fog/70">Bonus tracks</h3>
+              <ol className="mt-2">
+                {release.bonusTracks.map((track, i) => {
+                  const row = (
+                    <>
+                      <span className="flex items-center gap-4">
+                        {release.listenUrl ? (
+                          <PlayIcon className="h-3.5 w-3.5 shrink-0 text-fog transition-colors group-hover:text-[var(--blood-bright)]" />
+                        ) : null}
+                        <span className="w-5 text-right text-xs tabular-nums">{trackCount + i + 1}</span>
+                        <span>{track.title}</span>
+                      </span>
+                      {track.duration ? (
+                        <span className="shrink-0 text-xs tabular-nums text-fog">{track.duration}</span>
+                      ) : null}
+                    </>
+                  );
+                  const rowClass =
+                    "group flex items-center justify-between gap-4 border-b border-ash/60 px-1 py-3 text-fog/90 transition-colors hover:bg-crypt/60";
+                  return (
+                    <li key={track.title}>
+                      {release.listenUrl ? (
+                        <a href={release.listenUrl} target="_blank" rel="noreferrer" className={rowClass}>
+                          {row}
+                        </a>
+                      ) : (
+                        <div className={rowClass}>{row}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          ) : null}
+        </section>
+      ) : null}
 
-      <section className="mt-10">
-        <h2 className="text-sm uppercase tracking-widest text-fog">Listen</h2>
-        {release.links?.length ? (
+      <section className="mt-16">
+        <h2 className="text-xs uppercase tracking-widest text-fog">Listen</h2>
+        <div className="divider mt-3" />
+        {release.listenUrl ? (
+          <a
+            href={release.listenUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded border border-ash px-5 py-2.5 text-sm uppercase tracking-widest transition hover:border-[var(--blood-bright)] hover:bg-[var(--blood-bright)] hover:text-night"
+          >
+            <BrandIcon label="Apple Music" className="h-4 w-4" />
+            Open in Apple Music &rarr;
+          </a>
+        ) : null}
+        <div className={release.listenUrl ? "mt-8" : "mt-5"}>
+          <p className="text-xs uppercase tracking-widest text-fog/70">Also available on</p>
           <ul className="mt-3 flex flex-wrap gap-3">
-            {release.links.map((link) => (
+            {displayLinks.map((link) => (
               <li key={link.url}>
                 <a
                   href={link.url}
-                  className="inline-block rounded border border-ash px-4 py-2 text-sm hover:border-bone"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded border border-ash px-4 py-2 text-sm uppercase tracking-wide transition hover:border-[var(--blood-bright)] hover:bg-[var(--blood-bright)] hover:text-night"
                 >
+                  <BrandIcon label={link.label} className="h-4 w-4" />
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-3 text-fog">Streaming links coming soon.</p>
-        )}
+        </div>
       </section>
     </div>
   );

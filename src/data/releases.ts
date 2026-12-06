@@ -1,22 +1,4 @@
 export type ReleaseType = "album" | "ep" | "single";
-export type Accent =
-  | "frost"
-  | "ember"
-  | "stone"
-  | "oxblood"
-  | "raven"
-  | "fog"
-  | "cinder"
-  | "moss"
-  | "verdigris"
-  | "amber"
-  | "plum"
-  | "indigo"
-  | "crimson"
-  | "sage"
-  | "copper"
-  | "rose"
-  | "sky";
 
 export type Track = { title: string; duration?: string };
 
@@ -24,7 +6,6 @@ export type Release = {
   slug: string;
   title: string;
   type: ReleaseType;
-  accent: Accent;
   cover?: string;
   year?: number;
   releaseDate?: string;
@@ -33,6 +14,9 @@ export type Release = {
   parts?: string[];
   tracks?: Track[];
   bonusTracks?: Track[];
+  /** Apple Music URL — doubles as the source for the embedded player. */
+  listenUrl?: string;
+  /** Additional per-platform links (iHeartRadio, Qobuz, Deezer, etc). */
   links?: { label: string; url: string }[];
 };
 
@@ -41,7 +25,6 @@ export const releases: Release[] = [
     slug: "tainted-legacy",
     title: "Tainted Legacy (Redux)",
     type: "album",
-    accent: "oxblood",
     cover: "/covers/cover_Tainted_Legacy.jpeg",
     year: 2024,
     releaseDate: "October 17, 2024",
@@ -67,12 +50,17 @@ export const releases: Release[] = [
       { title: "Red Feel", duration: "5:05" },
       { title: "Disaster", duration: "8:01" },
     ],
+    listenUrl: "https://music.apple.com/us/album/tainted-legacy-redux/1889531179",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/tainted-legacy-redux-390724133/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/tainted-legacy-redux-hand-of-fall/p9ch3qjyuvwon" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/950955271" },
+    ],
   },
   {
     slug: "sepulchral",
     title: "Sepulchral",
     type: "album",
-    accent: "stone",
     cover: "/covers/cover_Sepulchral.png",
     year: 2025,
     releaseDate: "October 10, 2025",
@@ -91,12 +79,16 @@ export const releases: Release[] = [
       { title: "Sepulchral", duration: "17:15" },
       { title: "A Blessing & A Curse", duration: "11:18" },
     ],
+    listenUrl: "https://music.apple.com/us/album/sepulchral/1835712151",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/sepulchral-346589441/" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/810209011" },
+    ],
   },
   {
     slug: "welcome-to-pumpkin-vale",
     title: "Welcome to Pumpkin Vale",
     type: "album",
-    accent: "ember",
     cover: "/covers/cover_Welcome_to_Pumpkin_Vale.png",
     year: 2026,
     releaseDate: "October 16, 2026",
@@ -113,12 +105,17 @@ export const releases: Release[] = [
       { title: "Inquisitors", duration: "4:45" },
       { title: "It All Burns", duration: "17:31" },
     ],
+    listenUrl: "https://music.apple.com/us/album/welcome-to-pumpkin-vale/6824105017",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/welcome-to-pumpkin-vale-440986800/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/welcome-to-pumpkin-vale-hand-of-fall/v0h1ve2n5h6ju" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1124353352" },
+    ],
   },
   {
     slug: "dreams-of-winter-pt-i",
     title: "Dreams of Winter, pt. I",
     type: "ep",
-    accent: "frost",
     cover: "/covers/cover_Dreams_of_Winter_pt_I.jpeg",
     year: 2024,
     releaseDate: "December 13, 2024",
@@ -131,12 +128,16 @@ export const releases: Release[] = [
       { title: "No Wish To Leave", duration: "5:19" },
       { title: "One More Free Fall", duration: "7:20" },
     ],
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/dreams-of-winter-pt-i-364041189/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/dreams-of-winter-pt-i-hand-of-fall/l3mkljzj2orjk" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/867164482" },
+    ],
   },
   {
     slug: "dreams-of-winter-pt-ii",
     title: "Dreams of Winter, pt. II",
     type: "ep",
-    accent: "frost",
     cover: "/covers/cover_Dreams_of_Winter_pt_II.png",
     year: 2025,
     releaseDate: "December 2, 2025",
@@ -149,12 +150,17 @@ export const releases: Release[] = [
       { title: "Blizzard", duration: "4:04" },
       { title: "Coldheart", duration: "9:00" },
     ],
+    listenUrl: "https://music.apple.com/us/album/dreams-of-winter-pt-ii/1857458351",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/dreams-of-winter-pt-ii-364045218/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/dreams-of-winter-pt-ii-hand-of-fall/tstaeb6y40qi5" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/867180322" },
+    ],
   },
   {
     slug: "dreams-of-winter-pt-iii",
     title: "Dreams of Winter, pt. III",
     type: "ep",
-    accent: "frost",
     cover: "/covers/cover_Dreams_of_Winter_pt_III.png",
     year: 2025,
     releaseDate: "December 22, 2025",
@@ -166,12 +172,16 @@ export const releases: Release[] = [
       { title: "Ornaments of Renewal", duration: "4:11" },
       { title: "Reason for the Season", duration: "8:44" },
     ],
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/dreams-of-winter-pt-iii-368829428/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/dreams-of-winter-pt-iii-hand-of-fall/u3bf0roiuj7b7" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/882636582" },
+    ],
   },
   {
     slug: "no-one-nowhere",
     title: "No One Nowhere",
     type: "ep",
-    accent: "sage",
     cover: "/covers/cover_No_One_Nowhere.png",
     year: 2025,
     releaseDate: "July 18, 2025",
@@ -184,12 +194,15 @@ export const releases: Release[] = [
       { title: "Mirror Water", duration: "4:26" },
       { title: "Rampage", duration: "3:45" },
     ],
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/no-one-nowhere-337386418/" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/782952681" },
+    ],
   },
   {
     slug: "safe-up-there",
     title: "Safe Up There?",
     type: "ep",
-    accent: "copper",
     cover: "/covers/cover_Safe_Up_There.png",
     year: 2025,
     releaseDate: "April 11, 2025",
@@ -202,108 +215,167 @@ export const releases: Release[] = [
       { title: "Caught In Two Minds", duration: "4:11" },
       { title: "For the Greatest Moments", duration: "6:47" },
     ],
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/safe-up-there-323164023/" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/740352031" },
+    ],
   },
   {
     slug: "abandon-and-let-burn-all-those-conduits",
     title: "Abandon & Let Burn All Those Conduits",
     type: "single",
-    accent: "cinder",
     cover: "/covers/cover_Abandon_and_Let_Burn_All_Those_Conduits.jpg",
     year: 2026,
     releaseDate: "October 31, 2026",
     duration: "8:17",
+    listenUrl: "https://music.apple.com/us/album/abandon-and-let-burn-all-those-conduits/6801984078",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/abandon-let-burn-all-those-425137212/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/abandon-let-burn-all-those-conduits-hand-of-fall/dezzkuyhwefxp" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1055418782" },
+    ],
   },
   {
     slug: "adhoc",
     title: "Adhoc",
     type: "single",
-    accent: "fog",
     cover: "/covers/cover_Adhoc.png",
     year: 2026,
     releaseDate: "February 13, 2026",
     duration: "5:00",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/adhoc-375616160/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/adhoc-hand-of-fall/u9du63vibtkcg" },
+    ],
   },
   {
     slug: "carve",
     title: "Carve",
     type: "single",
-    accent: "moss",
+    cover: "/covers/cover_Carve.png",
     year: 2026,
     releaseDate: "September 21, 2026",
     duration: "8:04",
+    listenUrl: "https://music.apple.com/us/album/carve/6813737848",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/carve-433583409/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/carve-hand-of-fall/gvoie1ezh2byh" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1105248722" },
+    ],
   },
   {
     slug: "crossroads-deconstructed",
     title: "Crossroads (Deconstructed)",
     type: "single",
-    accent: "verdigris",
+    cover: "/covers/cover_Crossroads_Deconstructed.jpeg",
     year: 2026,
     releaseDate: "July 31, 2026",
     duration: "8:31",
+    listenUrl: "https://music.apple.com/us/album/crossroads-deconstructed/6795713877",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/crossroads-deconstructed-420380158/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/crossroads-deconstructed-hand-of-fall/tzf298r0412gy" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1040546492" },
+    ],
   },
   {
     slug: "haelll",
     title: "hælll",
     type: "single",
-    accent: "amber",
+    cover: "/covers/cover_haelll.png",
     year: 2026,
     releaseDate: "June 30, 2026",
     duration: "2:42",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/halll-409175755/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/haelll-hand-of-fall/bg5cyhkzhwskn" },
+    ],
   },
   {
     slug: "jack-mourns",
     title: "Jack Mourns",
     type: "single",
-    accent: "rose",
     cover: "/covers/cover_Jack_Mourns.jpeg",
     year: 2026,
     releaseDate: "October 31, 2026",
     duration: "5:02",
+    listenUrl: "https://music.apple.com/us/album/jack-mourns/6828179525",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/jack-mourns-443704207/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/jack-mourns-hand-of-fall/mqb3paopr2rv8" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1133161471" },
+    ],
   },
   {
     slug: "jacks-massive-headache",
     title: "Jack's Massive Headache",
     type: "single",
-    accent: "plum",
+    cover: "/covers/cover_Jacks_Massive_Headache.png",
     year: 2026,
     releaseDate: "October 1, 2026",
     duration: "10:11",
+    listenUrl: "https://music.apple.com/us/album/jacks-massive-headache/6816634912",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/jacks-massive-headache-435741438/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/jacks-massive-headache-hand-of-fall/koqzfmiu77h0c" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1107686232" },
+    ],
   },
   {
     slug: "ldb-mmxxvi",
     title: "LDB MMXXVI",
     type: "single",
-    accent: "indigo",
+    cover: "/covers/cover_LDB_MMXXVI.png",
     year: 2026,
     releaseDate: "August 21, 2026",
     duration: "5:01",
+    listenUrl: "https://music.apple.com/us/album/ldb-mmxxvi/6803337194",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/ldb-mmxxvi-426108172/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/ldb-mmxxvi-hand-of-fall/x4iououm6wzz8" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1058420882" },
+    ],
   },
   {
     slug: "myth-of-black-raven-ruins",
     title: "Myth of Black Raven Ruins",
     type: "single",
-    accent: "raven",
     cover: "/covers/cover_Myth_of_Black_Raven_Ruins.png",
     year: 2026,
     releaseDate: "May 1, 2026",
     duration: "5:31",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/myth-of-black-raven-ruins-396654348/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/myth-of-black-raven-ruins-hand-of-fall/yd7mtfovowrhy" },
+    ],
   },
   {
     slug: "nepeta",
     title: "Nepeta",
     type: "single",
-    accent: "sky",
     cover: "/covers/cover_Nepeta.jpeg",
+    year: 2026,
+    releaseDate: "November 17, 2026",
+    duration: "5:01",
+    listenUrl: "https://music.apple.com/us/album/nepeta-single/6835330070",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/nepeta-448183298/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/nepeta-hand-of-fall/ewnriw3iezt4n" },
+      { label: "Deezer", url: "https://www.deezer.com/en/album/1147948381" },
+    ],
   },
   {
     slug: "recess-warped",
     title: "Recess (Warped)",
     type: "single",
-    accent: "crimson",
     cover: "/covers/cover_Recess_warped.png",
     year: 2026,
     releaseDate: "March 20, 2026",
     duration: "3:44",
+    links: [
+      { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/recess-warped-388573706/" },
+      { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/recess-warped-hand-of-fall/ifitodm3gs98j" },
+    ],
   },
 ];
 
@@ -313,26 +385,28 @@ export const typeLabel: Record<ReleaseType, string> = {
   single: "Single",
 };
 
-export const accentColor: Record<Accent, string> = {
-  frost: "var(--accent-frost)",
-  ember: "var(--accent-ember)",
-  stone: "var(--accent-stone)",
-  oxblood: "var(--accent-oxblood)",
-  raven: "var(--accent-raven)",
-  fog: "var(--accent-fog)",
-  cinder: "var(--accent-cinder)",
-  moss: "var(--accent-moss)",
-  verdigris: "var(--accent-verdigris)",
-  amber: "var(--accent-amber)",
-  plum: "var(--accent-plum)",
-  indigo: "var(--accent-indigo)",
-  crimson: "var(--accent-crimson)",
-  sage: "var(--accent-sage)",
-  copper: "var(--accent-copper)",
-  rose: "var(--accent-rose)",
-  sky: "var(--accent-sky)",
-};
-
 export function getRelease(slug: string) {
   return releases.find((release) => release.slug === slug);
+}
+
+function releaseTime(release: Release) {
+  const time = release.releaseDate ? new Date(release.releaseDate).getTime() : NaN;
+  return Number.isNaN(time) ? -Infinity : time;
+}
+
+export function getLatestRelease() {
+  const now = Date.now();
+  return [...releases]
+    .filter((release) => release.cover && releaseTime(release) <= now)
+    .sort((a, b) => releaseTime(b) - releaseTime(a))[0];
+}
+
+export function getLatestByType(type: ReleaseType, exclude?: string) {
+  const now = Date.now();
+  const candidates = releases.filter(
+    (release) => release.type === type && release.slug !== exclude && releaseTime(release) <= now,
+  );
+  const withCover = candidates.filter((release) => release.cover);
+  const pool = withCover.length ? withCover : candidates;
+  return [...pool].sort((a, b) => releaseTime(b) - releaseTime(a))[0];
 }

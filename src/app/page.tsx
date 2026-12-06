@@ -1,32 +1,128 @@
+import Image from "next/image";
 import Link from "next/link";
 import ReleaseCard from "@/components/ReleaseCard";
-import { releases } from "@/data/releases";
+import { getLatestByType, getLatestRelease, type ReleaseType, typeLabel } from "@/data/releases";
 import { site } from "@/data/site";
 
+const formats: ReleaseType[] = ["album", "ep", "single"];
+
 const buttonClass = [
-  "mt-8 inline-block rounded border border-bone px-5 py-2",
-  "text-sm uppercase tracking-widest hover:bg-bone hover:text-night",
+  "group relative inline-flex items-center gap-3 overflow-hidden rounded border border-bone/80 px-6 py-3",
+  "text-sm uppercase tracking-widest text-bone transition-colors duration-300 hover:border-[var(--blood-bright)]",
 ].join(" ");
 
 export default function Home() {
-  return (
-    <div className="mx-auto max-w-5xl px-4 py-16">
-      <section>
-        <h1 className="font-display text-5xl uppercase tracking-widest sm:text-7xl">{site.name}</h1>
-        <p className="mt-4 max-w-xl text-fog">{site.tagline}</p>
-        <Link href="/music" className={buttonClass}>
-          Explore the music
-        </Link>
-      </section>
+  const latest = getLatestRelease();
+  const byFormat = formats
+    .map((type) => getLatestByType(type, latest?.slug))
+    .filter((release) => release !== undefined);
 
-      <section className="mt-20">
-        <h2 className="font-display text-2xl">Releases</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {releases.map((release) => (
-            <ReleaseCard key={release.slug} release={release} />
-          ))}
+  return (
+    <>
+      <section
+        className="relative flex min-h-[560px] items-end overflow-hidden bg-cover bg-center sm:min-h-[640px]"
+        style={{ backgroundImage: "url(/covers/cover_Sepulchral.png)" }}
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          disablePictureInPicture
+          preload="auto"
+          tabIndex={-1}
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none motion-reduce:hidden"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: "scale(1.6)",
+            transformOrigin: "center",
+          }}
+          src="/video/hero-loop.mov"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10"
+        />
+        <div className="relative mx-auto w-full max-w-5xl px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
+          <h1 className="text-glow font-display text-6xl uppercase leading-[0.95] tracking-widest sm:text-8xl">
+            {site.name}
+          </h1>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Link href="/music" className={buttonClass}>
+              <span className="relative z-10">Explore the music</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-0 origin-left scale-x-0 bg-[var(--blood)] transition-transform duration-300 group-hover:scale-x-100"
+              />
+            </Link>
+            {site.listenUrl ? (
+              <a
+                href={site.listenUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm uppercase tracking-widest text-fog transition hover:text-bone"
+              >
+                Listen everywhere &rarr;
+              </a>
+            ) : null}
+          </div>
         </div>
       </section>
-    </div>
+
+      <div className="mx-auto max-w-5xl px-4 pb-24 pt-16 sm:px-6">
+        {latest ? (
+          <section className="mt-12">
+            <p className="text-xs uppercase tracking-widest text-fog">Latest release</p>
+            <Link
+              href={`/music/${latest.slug}`}
+              className="group mt-5 grid gap-8 rounded-lg border border-ash bg-crypt/60 p-6 transition-colors hover:border-[var(--blood-bright)] sm:grid-cols-[minmax(0,220px)_1fr] sm:p-8"
+            >
+              <div className="relative aspect-square w-full overflow-hidden rounded">
+                <Image
+                  src={latest.cover as string}
+                  alt={`${latest.title} cover art`}
+                  fill
+                  sizes="(min-width: 640px) 220px, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="flex flex-col justify-center">
+                <p className="text-xs uppercase tracking-widest text-[var(--blood-bright)]">
+                  {typeLabel[latest.type]} &middot; {latest.year}
+                </p>
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl">{latest.title}</h2>
+                {latest.duration ? <p className="mt-2 text-sm text-fog">{latest.duration}</p> : null}
+                <p className="mt-6 text-sm uppercase tracking-widest text-bone/80 group-hover:text-[var(--blood-bright)]">
+                  Listen now &rarr;
+                </p>
+              </div>
+            </Link>
+          </section>
+        ) : null}
+
+        <section className="mt-28">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-display text-2xl">Discography</h2>
+            <Link href="/music" className="text-xs uppercase tracking-widest text-fog hover:text-bone">
+              Browse all &rarr;
+            </Link>
+          </div>
+          <div className="divider mt-4" />
+          <div className="mt-8 grid gap-8 sm:grid-cols-3">
+            {byFormat.map((release) => (
+              <div key={release.slug}>
+                <p className="mb-3 text-xs uppercase tracking-widest text-fog">
+                  Latest {typeLabel[release.type].toLowerCase()}
+                </p>
+                <ReleaseCard release={release} />
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
