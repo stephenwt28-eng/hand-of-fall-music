@@ -6,7 +6,7 @@ const nav = [
   { href: "/music", label: "Music" },
   { href: "/videos", label: "Videos" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -27,16 +27,29 @@ export default function Header() {
           {site.name}
         </Link>
         <nav className="flex gap-5 text-xs uppercase tracking-widest text-fog sm:gap-8 sm:text-sm">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group relative py-1 transition hover:text-bone"
-            >
-              {item.label}
+          {nav.map((item) => {
+            const linkClassName = "group relative py-1 transition hover:text-bone";
+            const underline = (
               <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[var(--blood-bright)] transition-transform duration-300 group-hover:scale-x-100" />
-            </Link>
-          ))}
+            );
+            // Plain anchor for the in-page hash link so the browser handles the
+            // scroll natively — Next's <Link> drops the hash when navigating to
+            // the same pathname.
+            if (item.href.includes("#")) {
+              return (
+                <a key={item.href} href={item.href} className={linkClassName}>
+                  {item.label}
+                  {underline}
+                </a>
+              );
+            }
+            return (
+              <Link key={item.href} href={item.href} className={linkClassName}>
+                {item.label}
+                {underline}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>
