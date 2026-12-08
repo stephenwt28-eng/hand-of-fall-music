@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ContactForm from "@/components/ContactForm";
 import ReleaseCard from "@/components/ReleaseCard";
 import { getLatestByType, getLatestRelease, type ReleaseType, typeLabel } from "@/data/releases";
 import { site } from "@/data/site";
@@ -127,16 +128,12 @@ export default function Home() {
           <p className="text-xs uppercase tracking-[0.3em] text-[var(--blood-bright)]">Reach out</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Contact</h2>
           <div className="divider mt-8" />
-          {site.email ? (
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-8 inline-block text-lg text-bone transition hover:text-[var(--blood-bright)]"
-            >
-              {site.email}
-            </a>
-          ) : (
-            <p className="mt-8 text-fog">Contact details coming soon.</p>
-          )}
+          <p className="mt-8 max-w-xl text-fog">
+            Booking, press, or just want to say something? Send a message below.
+          </p>
+          <div className="mt-6">
+            <ContactForm />
+          </div>
         </section>
       </div>
     </>
