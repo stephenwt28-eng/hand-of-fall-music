@@ -117,7 +117,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group relative mt-2 inline-flex items-center justify-center gap-2 overflow-hidden rounded border border-bone/80 px-6 py-3 text-sm uppercase tracking-widest text-bone transition-colors duration-300 hover:border-[var(--blood-bright)] disabled:pointer-events-none disabled:opacity-60"
+          className="group relative mt-2 inline-flex items-center justify-center gap-2 overflow-hidden rounded border border-bone/80 px-7 py-3.5 text-sm uppercase tracking-widest text-bone transition-all duration-300 hover:border-[var(--blood-bright)] hover:shadow-[0_0_30px_-6px_var(--blood-bright)] disabled:pointer-events-none disabled:opacity-60"
         >
           <span className="relative z-10 flex items-center gap-2">
             {status === "sending" ? (

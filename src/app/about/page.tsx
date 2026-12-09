@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -9,7 +10,15 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-24 pt-20 sm:px-6 sm:pt-28">
+    <div className="relative mx-auto max-w-3xl overflow-hidden px-4 pb-24 pt-20 sm:px-6 sm:pt-28">
+      <Image
+        src="/logo.png"
+        alt=""
+        width={900}
+        height={900}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 top-0 -z-10 w-[640px] max-w-none select-none opacity-[0.05] invert sm:-right-64 sm:w-[820px]"
+      />
       <p className="text-xs uppercase tracking-[0.3em] text-[var(--blood-bright)]">Who</p>
       <h1 className="mt-4 font-display text-5xl sm:text-6xl">About</h1>
       <div className="divider mt-8" />
