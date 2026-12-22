@@ -135,7 +135,7 @@ export default function Home() {
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Contact</h2>
           <div className="divider mt-8" />
           <p className="mt-8 max-w-xl text-fog">
-            Booking, press, or just want to say something? Send a message below.
+            Got a question, feedback, or just want to say hello? Send a message below.
           </p>
           <div className="mt-6">
             <ContactForm />
