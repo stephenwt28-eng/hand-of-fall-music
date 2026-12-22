@@ -38,99 +38,97 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="max-w-2xl rounded border border-ash bg-crypt/60 p-6 text-sm text-bone">
+      <div className="rounded border border-ash bg-crypt/60 p-6 text-sm text-bone">
         Thanks &mdash; your message is on its way. {site.name} will get back to you soon.
       </div>
     );
   }
 
   return (
-    <div className="max-w-2xl">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <input
-          type="text"
-          name="company"
-          value={form.company}
-          onChange={handleChange}
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="name" className={labelClass}>
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              required
-              value={form.name}
-              onChange={handleChange}
-              className={inputClass}
-            />
-          </div>
-          <div>
-            <label htmlFor="email" className={labelClass}>
-              Your email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              value={form.email}
-              onChange={handleChange}
-              className={inputClass}
-            />
-          </div>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <input
+        type="text"
+        name="company"
+        value={form.company}
+        onChange={handleChange}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className={labelClass}>
+            Name
+          </label>
+          <input
+            id="name"
+            name="name"
+            required
+            value={form.name}
+            onChange={handleChange}
+            className={inputClass}
+          />
         </div>
         <div>
-          <label htmlFor="message" className={labelClass}>
-            Message
+          <label htmlFor="email" className={labelClass}>
+            Your email
           </label>
-          <textarea
-            id="message"
-            name="message"
+          <input
+            id="email"
+            name="email"
+            type="email"
             required
-            rows={5}
-            value={form.message}
+            value={form.email}
             onChange={handleChange}
-            className={`${inputClass} resize-none`}
+            className={inputClass}
           />
         </div>
+      </div>
+      <div>
+        <label htmlFor="message" className={labelClass}>
+          Message
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          rows={6}
+          value={form.message}
+          onChange={handleChange}
+          className={`${inputClass} resize-none`}
+        />
+      </div>
 
-        {status === "error" ? (
-          <p className="text-sm text-[var(--blood-bright)]">
-            {errorMsg} Try again, or email{" "}
-            <a href={`mailto:${site.email}`} className="underline hover:text-bone">
-              {site.email}
-            </a>{" "}
-            directly.
-          </p>
-        ) : null}
+      {status === "error" ? (
+        <p className="text-sm text-[var(--blood-bright)]">
+          {errorMsg} Try again, or email{" "}
+          <a href={`mailto:${site.email}`} className="underline hover:text-bone">
+            {site.email}
+          </a>{" "}
+          directly.
+        </p>
+      ) : null}
 
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="group relative mt-2 inline-flex items-center justify-center gap-2 self-start overflow-hidden rounded border border-bone/80 px-7 py-3.5 text-sm uppercase tracking-widest text-bone transition-all duration-300 hover:border-[var(--blood-bright)] hover:shadow-[0_0_30px_-6px_var(--blood-bright)] disabled:pointer-events-none disabled:opacity-60"
-        >
-          <span className="relative z-10 flex items-center gap-2">
-            {status === "sending" ? (
-              "Sending…"
-            ) : (
-              <>
-                Send message <Send size={15} />
-              </>
-            )}
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -z-0 origin-left scale-x-0 bg-[var(--blood)] transition-transform duration-300 group-hover:scale-x-100"
-          />
-        </button>
-      </form>
-    </div>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="group relative mt-2 inline-flex items-center justify-center gap-2 self-start overflow-hidden rounded border border-bone/80 px-7 py-3.5 text-sm uppercase tracking-widest text-bone transition-all duration-300 hover:border-[var(--blood-bright)] hover:shadow-[0_0_30px_-6px_var(--blood-bright)] disabled:pointer-events-none disabled:opacity-60"
+      >
+        <span className="relative z-10 flex items-center gap-2">
+          {status === "sending" ? (
+            "Sending…"
+          ) : (
+            <>
+              Send message <Send size={15} />
+            </>
+          )}
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 -z-0 origin-left scale-x-0 bg-[var(--blood)] transition-transform duration-300 group-hover:scale-x-100"
+        />
+      </button>
+    </form>
   );
 }
