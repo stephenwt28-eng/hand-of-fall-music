@@ -134,7 +134,7 @@ export default function Home() {
           <p className="text-xs uppercase tracking-[0.3em] text-[var(--blood-bright)]">Reach out</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Contact</h2>
           <div className="divider mt-8" />
-          <p className="mt-8 max-w-xl text-fog">
+          <p className="mt-8 text-fog">
             Got a question, feedback, or just want to say hello? Send a message below.
           </p>
           <div className="mt-6">
