@@ -1,6 +1,13 @@
 export type ReleaseType = "album" | "ep" | "single";
 
-export type Track = { title: string; duration?: string };
+export type Track = {
+  title: string;
+  duration?: string;
+  /** Apple Music track ID — combine with the release's listenUrl + "?i=" for a direct link to this song. */
+  appleTrackId?: number;
+  /** Apple-hosted 30-second preview clip, safe to play directly in an <audio> element. */
+  previewUrl?: string;
+};
 
 export type Release = {
   slug: string;
@@ -18,6 +25,10 @@ export type Release = {
   listenUrl?: string;
   /** Additional per-platform links (iHeartRadio, Qobuz, Deezer, etc). */
   links?: { label: string; url: string }[];
+  /** For singles: same purpose as Track.appleTrackId, since a single has no nested tracks array. */
+  appleTrackId?: number;
+  /** For singles: same purpose as Track.previewUrl. */
+  previewUrl?: string;
 };
 
 export const releases: Release[] = [
@@ -30,25 +41,25 @@ export const releases: Release[] = [
     releaseDate: "October 17, 2024",
     duration: "1 hour, 50 minutes",
     tracks: [
-      { title: "Awake in Darkness", duration: "4:00" },
-      { title: "Nobody Wants To Be Here", duration: "5:50" },
-      { title: "Relic", duration: "7:55" },
-      { title: "Ingrates", duration: "6:13" },
-      { title: "Robbed Innocence", duration: "6:29" },
-      { title: "Tainted Legacy", duration: "7:00" },
-      { title: "Escapade", duration: "5:46" },
-      { title: "Wounds", duration: "7:49" },
-      { title: "Starve", duration: "8:18" },
-      { title: "Celebration of Nothing", duration: "6:15" },
-      { title: "Rot", duration: "3:04" },
-      { title: "(B)ode", duration: "15:31" },
+      { title: "Awake in Darkness", duration: "4:00", appleTrackId: 1889531181, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/de/1a/58de1aef-9f8a-ce2a-f594-c77729376234/mzaf_12429427982655143649.plus.aac.p.m4a" },
+      { title: "Nobody Wants To Be Here", duration: "5:50", appleTrackId: 1889531183, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/da/cd/a8dacd84-3b8a-3684-7737-2f293dab7590/mzaf_16785891803086528184.plus.aac.p.m4a" },
+      { title: "Relic", duration: "7:55", appleTrackId: 1889531185, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/f0/1e/05f01e06-877f-98e4-a0a5-ae5cbcad74a4/mzaf_18282069482598656841.plus.aac.p.m4a" },
+      { title: "Ingrates", duration: "6:13", appleTrackId: 1889531186, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/2f/59/032f59c1-b057-4033-2471-44ee8309b517/mzaf_2346804579001198860.plus.aac.p.m4a" },
+      { title: "Robbed Innocence", duration: "6:29", appleTrackId: 1889531187, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/c2/80/c3c28020-da70-86c1-aeb9-ccb61641b136/mzaf_12519652972545521971.plus.aac.p.m4a" },
+      { title: "Tainted Legacy", duration: "7:00", appleTrackId: 1889531188, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/0d/9b/3a0d9b2e-26a9-014d-b568-42c76edbce9b/mzaf_11353699170018789828.plus.aac.p.m4a" },
+      { title: "Escapade", duration: "5:46", appleTrackId: 1889531189, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/62/3b/b8623b0b-c365-66dc-df99-3f486741d1ff/mzaf_15490840815559323950.plus.aac.p.m4a" },
+      { title: "Wounds", duration: "7:49", appleTrackId: 1889531190, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/16/8d/36168da0-7176-3d67-193d-bfedd33ff145/mzaf_17627106668485587891.plus.aac.p.m4a" },
+      { title: "Starve", duration: "8:18", appleTrackId: 1889531192, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/74/c1/6f74c10e-ed22-fa51-d622-43dc4f00b12a/mzaf_4733644646192491086.plus.aac.p.m4a" },
+      { title: "Celebration of Nothing", duration: "6:15", appleTrackId: 1889531195, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/73/27/f67327ce-50f8-4c5f-9e50-d36678dde113/mzaf_7010161113929262485.plus.aac.p.m4a" },
+      { title: "Rot", duration: "3:04", appleTrackId: 1889531197, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/30/c3/ad30c3d3-17dd-79eb-b9e7-b03bb88ae27e/mzaf_15989150305219546764.plus.aac.p.m4a" },
+      { title: "(B)ode", duration: "15:31", appleTrackId: 1889531198, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/20/6a/aa/206aaa28-e1bd-3c3a-b257-4fb2c7fa847a/mzaf_2469559672862525025.plus.aac.p.m4a" },
     ],
     bonusTracks: [
-      { title: "Dark Days", duration: "3:15" },
-      { title: "Mulch", duration: "6:46" },
-      { title: "Descent", duration: "3:12" },
-      { title: "Red Feel", duration: "5:05" },
-      { title: "Disaster", duration: "8:01" },
+      { title: "Dark Days", duration: "3:15", appleTrackId: 1889531199, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a8/e9/84/a8e984c4-4171-026f-9f1e-2e8a1e4ff6bc/mzaf_16541756900383135856.plus.aac.p.m4a" },
+      { title: "Mulch", duration: "6:46", appleTrackId: 1889531200, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/82/34/63/82346316-f9b6-8dce-24fe-f3d6c84380b1/mzaf_3613453011540060067.plus.aac.p.m4a" },
+      { title: "Descent", duration: "3:12", appleTrackId: 1889531201, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/33/86/ba/3386ba22-b7ed-6375-a319-a11fd1dcf233/mzaf_10724583655131779468.plus.aac.p.m4a" },
+      { title: "Red Feel", duration: "5:05", appleTrackId: 1889531202, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/82/9f/6c829f41-ecde-abab-61ab-9b4d66c49925/mzaf_7463687916975649025.plus.aac.p.m4a" },
+      { title: "Disaster", duration: "8:01", appleTrackId: 1889531203, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a5/89/fc/a589fcd1-29f4-9788-d12b-3b28e63dfa09/mzaf_9319177408577738696.plus.aac.p.m4a" },
     ],
     listenUrl: "https://music.apple.com/us/album/tainted-legacy-redux/1889531179",
     links: [
@@ -66,18 +77,18 @@ export const releases: Release[] = [
     releaseDate: "October 10, 2025",
     duration: "1 hour, 30 minutes",
     tracks: [
-      { title: "When That Moon Is Full", duration: "4:45" },
-      { title: "Jacks & Wolves", duration: "6:25" },
-      { title: "Domum", duration: "6:49" },
-      { title: "Memorybank", duration: "6:25" },
-      { title: "Glare of the Hunter's Moon", duration: "5:30" },
-      { title: "Cobwebs", duration: "6:04" },
-      { title: "Lost", duration: "5:27" },
-      { title: "Crossroads", duration: "8:31" },
-      { title: "Tfiitl", duration: "6:59" },
-      { title: "Dread", duration: "4:24" },
-      { title: "Sepulchral", duration: "17:15" },
-      { title: "A Blessing & A Curse", duration: "11:18" },
+      { title: "When That Moon Is Full", duration: "4:45", appleTrackId: 1835712152, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d7/24/ea/d724eaf5-e513-0704-0acb-c58cdca39b4d/mzaf_6556344143645203100.plus.aac.p.m4a" },
+      { title: "Jacks & Wolves", duration: "6:25", appleTrackId: 1835712153, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/f2/e5/b6f2e5cb-379a-5200-d1a5-36fa368bc73b/mzaf_11515184241979704570.plus.aac.p.m4a" },
+      { title: "Domum", duration: "6:49", appleTrackId: 1835712154, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/0d/b4/130db46c-a12f-eedd-9ff5-4384cd4c4658/mzaf_13461459774100538985.plus.aac.p.m4a" },
+      { title: "Memorybank", duration: "6:25", appleTrackId: 1835712155, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/d5/d3/46d5d31a-997f-923c-1635-ed13100dc9d1/mzaf_8072391897334719650.plus.aac.p.m4a" },
+      { title: "Glare of the Hunter's Moon", duration: "5:30", appleTrackId: 1835712156, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/24/b5/6d24b54a-bc54-4b1f-cd2d-2fb0f954e574/mzaf_4191419223993203537.plus.aac.p.m4a" },
+      { title: "Cobwebs", duration: "6:04", appleTrackId: 1835712157, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/70/6f/e6706fd5-0c4d-ea07-9928-7b96ef8009c9/mzaf_2054841224836736639.plus.aac.p.m4a" },
+      { title: "Lost", duration: "5:27", appleTrackId: 1835712158, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4e/f7/bf/4ef7bfeb-4759-ad4d-d04e-1103c1c72968/mzaf_10062719481333598451.plus.aac.p.m4a" },
+      { title: "Crossroads", duration: "8:31", appleTrackId: 1835712159, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/f6/0d/b2f60d2b-074c-4b61-5e28-2ba84bc3034f/mzaf_14663777016007130192.plus.aac.p.m4a" },
+      { title: "Tfiitl", duration: "6:59", appleTrackId: 1835712160, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/50/d9/6b/50d96b8a-4e87-dce4-16f1-100d97bfeb87/mzaf_2640696017106901672.plus.aac.p.m4a" },
+      { title: "Dread", duration: "4:24", appleTrackId: 1835712161, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/20/ac/5d/20ac5d8d-6ae0-2085-552c-6d546b7b2f96/mzaf_5232717570090618304.plus.aac.p.m4a" },
+      { title: "Sepulchral", duration: "17:15", appleTrackId: 1835712252, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/3d/98/e63d985d-6ca5-e893-b6cd-008ede1cf238/mzaf_9423516572021010686.plus.aac.p.m4a" },
+      { title: "A Blessing & A Curse", duration: "11:18", appleTrackId: 1835712253, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/44/d5/6844d51f-dd80-4ed8-ba44-20c92cfbf25d/mzaf_499599440872284993.plus.aac.p.m4a" },
     ],
     listenUrl: "https://music.apple.com/us/album/sepulchral/1835712151",
     links: [
@@ -94,16 +105,16 @@ export const releases: Release[] = [
     releaseDate: "October 16, 2026",
     duration: "1 hour, 16 minutes",
     tracks: [
-      { title: "Pumpkin Vale", duration: "6:21" },
-      { title: "Carve", duration: "8:04" },
-      { title: "Manor", duration: "9:08" },
-      { title: "Liars at the Altar", duration: "5:33" },
-      { title: "Sleep Paralysis Demons", duration: "3:52" },
-      { title: "LDB MMXXVI", duration: "5:01" },
-      { title: "Orange Metal", duration: "6:04" },
-      { title: "Jack's Massive Headache", duration: "10:11" },
-      { title: "Inquisitors", duration: "4:45" },
-      { title: "It All Burns", duration: "17:31" },
+      { title: "Pumpkin Vale", duration: "6:21", appleTrackId: 6824105018, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/75/04/66/750466a7-40ae-eb4f-eab5-117247228c5e/mzaf_5150438892424446701.plus.aac.p.m4a" },
+      { title: "Carve", duration: "8:04", appleTrackId: 6824105019, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/8a/d8/a78ad879-f982-c2f5-6419-07dc51653941/mzaf_17674436797588648569.plus.aac.p.m4a" },
+      { title: "Manor", duration: "9:08", appleTrackId: 6824105020, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/c4/5e/b8c45e5c-288b-03be-89dd-b5fac015569a/mzaf_5189599756666208180.plus.aac.p.m4a" },
+      { title: "Liars at the Altar", duration: "5:33", appleTrackId: 6824105021, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/ad/00/0aad0024-4253-8c90-50d0-5f468bfc0185/mzaf_165293474259518835.plus.aac.p.m4a" },
+      { title: "Sleep Paralysis Demons", duration: "3:52", appleTrackId: 6824105022, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/96/53/2b965318-c912-6ea5-dba4-388a97f29b13/mzaf_16270383326667111992.plus.aac.p.m4a" },
+      { title: "LDB MMXXVI", duration: "5:01", appleTrackId: 6824105023, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ad/ab/79/adab797e-9506-6670-95ed-100657924540/mzaf_5208546038663626432.plus.aac.p.m4a" },
+      { title: "Orange Metal", duration: "6:04", appleTrackId: 6824105024, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/35/0d/45/350d4555-2c21-62ae-b046-6f22ef160a3d/mzaf_17635109865557038699.plus.aac.p.m4a" },
+      { title: "Jack's Massive Headache", duration: "10:11", appleTrackId: 6824105025, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/70/c0/18/70c018f8-fe30-d1ae-ed9a-a9c39e917948/mzaf_17242138290768940021.plus.aac.p.m4a" },
+      { title: "Inquisitors", duration: "4:45", appleTrackId: 6824105026, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9a/db/21/9adb2176-2d8f-9f76-03b7-f2c0e331c2f6/mzaf_9063705933085988026.plus.aac.p.m4a" },
+      { title: "It All Burns", duration: "17:31", appleTrackId: 6824105027, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/12/9f/c9129ffa-b84f-e07f-b450-8a602db6e17d/mzaf_7919403437392322144.plus.aac.p.m4a" },
     ],
     listenUrl: "https://music.apple.com/us/album/welcome-to-pumpkin-vale/6824105017",
     links: [
@@ -143,12 +154,12 @@ export const releases: Release[] = [
     releaseDate: "December 2, 2025",
     duration: "31 minutes",
     tracks: [
-      { title: "Buckwild", duration: "4:31" },
-      { title: "Pawprints", duration: "4:26" },
-      { title: "Cabin Fever", duration: "4:14" },
-      { title: "Scale & Shed", duration: "4:20" },
-      { title: "Blizzard", duration: "4:04" },
-      { title: "Coldheart", duration: "9:00" },
+      { title: "Buckwild", duration: "4:31", appleTrackId: 1857458352, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/4a/a5/6b4aa5c5-33d5-f2e0-5f2b-0de81f6f15d5/mzaf_18127193591144511464.plus.aac.p.m4a" },
+      { title: "Pawprints", duration: "4:26", appleTrackId: 1857458353, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/d6/95/02d69565-36ac-7134-d473-8e4a30d3a005/mzaf_3534587424005670930.plus.aac.p.m4a" },
+      { title: "Cabin Fever", duration: "4:14", appleTrackId: 1857458354, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/40/37/49403768-d7d5-7a8d-76f1-d089f85c78f4/mzaf_8994067441212035787.plus.aac.p.m4a" },
+      { title: "Scale & Shed", duration: "4:20", appleTrackId: 1857458355, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/ba/40/59ba40a9-3367-e45a-ee10-dbcac3e35f8b/mzaf_4743028075798892850.plus.aac.p.m4a" },
+      { title: "Blizzard", duration: "4:04", appleTrackId: 1857458356, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/06/63/5906636c-e920-b48c-ec49-7272ad769086/mzaf_11920490895247859815.plus.aac.p.m4a" },
+      { title: "Coldheart", duration: "9:00", appleTrackId: 1857458357, previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/25/84/c2/2584c2ce-9449-1063-27d5-7a347a87cb98/mzaf_8859508531312532221.plus.aac.p.m4a" },
     ],
     listenUrl: "https://music.apple.com/us/album/dreams-of-winter-pt-ii/1857458351",
     links: [
@@ -229,6 +240,8 @@ export const releases: Release[] = [
     releaseDate: "October 31, 2026",
     duration: "8:17",
     listenUrl: "https://music.apple.com/us/album/abandon-and-let-burn-all-those-conduits/6801984078",
+    appleTrackId: 6801984079,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/ea/31/d1ea31d3-cc7f-e374-42a0-91dd12c5e567/mzaf_3834024294175570096.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/abandon-let-burn-all-those-425137212/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/abandon-let-burn-all-those-conduits-hand-of-fall/dezzkuyhwefxp" },
@@ -257,6 +270,8 @@ export const releases: Release[] = [
     releaseDate: "September 21, 2026",
     duration: "8:04",
     listenUrl: "https://music.apple.com/us/album/carve/6813737848",
+    appleTrackId: 6813737849,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/55/77/0e557740-d76e-8bc1-681b-a9acaa1d78eb/mzaf_17007965961158168821.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/carve-433583409/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/carve-hand-of-fall/gvoie1ezh2byh" },
@@ -272,6 +287,8 @@ export const releases: Release[] = [
     releaseDate: "July 31, 2026",
     duration: "8:31",
     listenUrl: "https://music.apple.com/us/album/crossroads-deconstructed/6795713877",
+    appleTrackId: 6795713878,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/b3/1f/49b31ff5-700b-b8cd-3884-4b3d830f9150/mzaf_2377857167212815609.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/crossroads-deconstructed-420380158/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/crossroads-deconstructed-hand-of-fall/tzf298r0412gy" },
@@ -300,6 +317,8 @@ export const releases: Release[] = [
     releaseDate: "October 31, 2026",
     duration: "5:02",
     listenUrl: "https://music.apple.com/us/album/jack-mourns/6828179525",
+    appleTrackId: 6828179526,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/41/c2/9e41c21e-0b00-8c48-353c-a715e7a58482/mzaf_12982442879158650262.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/jack-mourns-443704207/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/jack-mourns-hand-of-fall/mqb3paopr2rv8" },
@@ -315,6 +334,8 @@ export const releases: Release[] = [
     releaseDate: "October 1, 2026",
     duration: "10:11",
     listenUrl: "https://music.apple.com/us/album/jacks-massive-headache/6816634912",
+    appleTrackId: 6816634913,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/7d/89/f67d89e4-f8a9-02bd-95a2-eea7d31e556a/mzaf_17476897679547300016.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/jacks-massive-headache-435741438/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/jacks-massive-headache-hand-of-fall/koqzfmiu77h0c" },
@@ -330,6 +351,8 @@ export const releases: Release[] = [
     releaseDate: "August 21, 2026",
     duration: "5:01",
     listenUrl: "https://music.apple.com/us/album/ldb-mmxxvi/6803337194",
+    appleTrackId: 6803337195,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/ca/65/88ca6503-7fe9-8402-9a34-5a35ca838c0e/mzaf_15031037117499210985.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/ldb-mmxxvi-426108172/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/ldb-mmxxvi-hand-of-fall/x4iououm6wzz8" },
@@ -358,6 +381,8 @@ export const releases: Release[] = [
     releaseDate: "November 17, 2026",
     duration: "5:01",
     listenUrl: "https://music.apple.com/us/album/nepeta-single/6835330070",
+    appleTrackId: 6835330071,
+    previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/55/b5/6b/55b56b25-a5e3-c4be-8ce0-98976d2fbb0c/mzaf_9338051361138640306.plus.aac.p.m4a",
     links: [
       { label: "iHeartRadio", url: "https://www.iheart.com/artist/hand-of-fall-46458599/albums/nepeta-448183298/" },
       { label: "Qobuz", url: "https://www.qobuz.com/us-en/album/nepeta-hand-of-fall/ewnriw3iezt4n" },
