@@ -1,19 +1,17 @@
 import { Resend } from "resend";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
 import { NextResponse } from "next/server";
 import { site } from "@/data/site";
 
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT_MAX = 3;
-// Resets per cold start since it's serverless — a soft deterrent, not a hard guarantee.
-const submissionsByIp = new Map<string, number[]>();
-
-function isRateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (submissionsByIp.get(ip) || []).filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
-  recent.push(now);
-  submissionsByIp.set(ip, recent);
-  return recent.length > RATE_LIMIT_MAX;
-}
+const ratelimit =
+  process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN
+    ? new Ratelimit({
+        redis: new Redis({ url: process.env.KV_REST_API_URL, token: process.env.KV_REST_API_TOKEN }),
+        limiter: Ratelimit.slidingWindow(3, "10 m"),
+        prefix: "contact-form",
+      })
+    : null;
 
 export async function POST(request: Request) {
   try {
@@ -25,8 +23,13 @@ export async function POST(request: Request) {
     }
 
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    if (isRateLimited(ip)) {
-      return NextResponse.json({ error: "Too many messages sent. Try again later." }, { status: 429 });
+    if (ratelimit) {
+      const { success } = await ratelimit.limit(ip);
+      if (!success) {
+        return NextResponse.json({ error: "Too many messages sent. Try again later." }, { status: 429 });
+      }
+    } else {
+      console.error("Rate limiting is not configured (missing KV_REST_API_URL/TOKEN).");
     }
 
     if (!name || !email || !message) {
