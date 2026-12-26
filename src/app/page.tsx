@@ -42,8 +42,10 @@ export default function Home() {
             transform: "scale(1.6)",
             transformOrigin: "center",
           }}
-          src="/video/hero-loop.mov"
-        />
+        >
+          <source src="/video/hero-loop.webm" type="video/webm" />
+          <source src="/video/hero-loop.mp4" type="video/mp4" />
+        </video>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10"
