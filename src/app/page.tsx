@@ -89,7 +89,7 @@ export default function Home() {
             >
               <div className="relative mx-auto aspect-square w-full max-w-xs shrink-0 overflow-hidden shadow-[0_0_70px_-16px_var(--blood-bright)] sm:mx-0 sm:w-80 sm:max-w-none">
                 <Image
-                  src={latest.cover as string}
+                  src={latest.cover}
                   alt={`${latest.title} cover art`}
                   fill
                   sizes="(min-width: 640px) 320px, 100vw"

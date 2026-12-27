@@ -435,10 +435,17 @@ function releaseTime(release: Release) {
   return Number.isNaN(time) ? -Infinity : time;
 }
 
+type ReleaseWithCover = Release & { cover: string };
+
+function hasCover(release: Release): release is ReleaseWithCover {
+  return Boolean(release.cover);
+}
+
 export function getLatestRelease() {
   const now = Date.now();
   return [...releases]
-    .filter((release) => release.cover && releaseTime(release) <= now)
+    .filter((release) => releaseTime(release) <= now)
+    .filter(hasCover)
     .sort((a, b) => releaseTime(b) - releaseTime(a))[0];
 }
 

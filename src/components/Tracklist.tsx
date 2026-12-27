@@ -52,11 +52,20 @@ export default function Tracklist({ tracks, listenUrl, startIndex = 0, dimmed = 
       return;
     }
 
-    if (audio.src !== previewUrl) {
+    // Skip a little into the clip instead of always starting at frame one —
+    // Apple's preview sometimes is just the track's literal intro.
+    const seekAndPlay = () => {
+      if (audio.src !== previewUrl) return;
+      audio.currentTime = Number.isFinite(audio.duration) ? Math.min(audio.duration * 0.15, 8) : 0;
+      audio.play().catch(() => setPlayingIndex(null));
+    };
+
+    if (audio.src === previewUrl && audio.readyState >= 1) {
+      seekAndPlay();
+    } else {
       audio.src = previewUrl;
+      audio.addEventListener("loadedmetadata", seekAndPlay, { once: true });
     }
-    audio.currentTime = 0;
-    audio.play().catch(() => setPlayingIndex(null));
     setPlayingIndex(index);
   };
 
