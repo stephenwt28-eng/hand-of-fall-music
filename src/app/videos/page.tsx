@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import VideoCard from "@/components/VideoCard";
 import { videos } from "@/data/videos";
 
 export const metadata: Metadata = { title: "Videos" };
@@ -12,18 +13,7 @@ export default function VideosPage() {
 
       <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {videos.map((video) => (
-          <div key={video.id}>
-            <div className="relative aspect-video overflow-hidden rounded-lg border border-ash bg-crypt">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
-                title={video.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
-            </div>
-            <h2 className="mt-3 text-sm text-bone">{video.title}</h2>
-          </div>
+          <VideoCard key={video.id} video={video} />
         ))}
       </div>
     </div>
