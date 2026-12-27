@@ -80,7 +80,7 @@ export default function Tracklist({ tracks, listenUrl, startIndex = 0, dimmed = 
         }`;
 
         return (
-          <li key={track.title} className={rowClass}>
+          <li key={`${i}-${track.title}`} className={rowClass}>
             <span className="flex min-w-0 items-center gap-4">
               {track.previewUrl ? (
                 <button
